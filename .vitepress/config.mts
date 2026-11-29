@@ -1,33 +1,66 @@
 import { defineConfig } from 'vitepress'
 
-// https://vitepress.dev/reference/site-config
 export default defineConfig({
-  title: "My Book",
-  description: "Just Note Something",
+  srcDir: 'docs',
+  lang: 'zh-CN',
+  title: 'My Book',
+  description: 'NaILoN 的个人技术笔记',
   themeConfig: {
-    // https://vitepress.dev/reference/default-theme-config
     nav: [
-      { text: 'Home', link: '/' },
-      { text: 'Examples', link: '/markdown-examples' }
+      { text: '首页', link: '/' },
+      { text: '笔记目录', link: '/SUMMARY' }
     ],
-
     sidebar: [
       {
-        text: 'Examples',
+        text: '编程语言',
         items: [
-          { text: 'Markdown Examples', link: '/markdown-examples' },
-          { text: 'Runtime API Examples', link: '/api-examples' }
+          { text: '语言概览', link: '/language/language' },
+          { text: 'JavaScript', link: '/language/javascript/javascript' },
+          { text: 'TypeScript', link: '/language/typescript/typescript' },
+          { text: 'CSS', link: '/language/css/css' },
+          { text: 'Java', link: '/language/java/java' }
+        ]
+      },
+      {
+        text: '框架与开发',
+        items: [
+          { text: '前端部署', link: '/framework/framework' },
+          { text: '组件生命周期', link: '/framework/frontend/frontend' },
+          { text: 'Angular', link: '/framework/frontend/angular/angular' },
+          { text: 'React', link: '/framework/frontend/react/react' },
+          { text: '小程序', link: '/framework/frontend/miniprogram/miniprogram' }
+        ]
+      },
+      {
+        text: '数据库',
+        items: [
+          { text: 'MySQL', link: '/database/mysql/mysql' }
+        ]
+      },
+      {
+        text: '插件与工具',
+        items: [
+          { text: '插件与环境配置', link: '/plugin/plugin' },
+          { text: 'Git', link: '/tool/git' }
+        ]
+      },
+      {
+        text: '开发总结',
+        items: [
+          { text: '表格驱动法与分支预测', link: '/summary/code' }
+        ]
+      },
+      {
+        text: 'VitePress 示例',
+        collapsed: true,
+        items: [
+          { text: 'Markdown 扩展', link: '/markdown-examples' },
+          { text: '运行时 API', link: '/api-examples' }
         ]
       }
     ],
-
     socialLinks: [
-      { icon: 'github', link: 'https://github.com/vuejs/vitepress' }
-    ],
-
-    footer: {
-      message: 'Released under the <a href="https://github.com/vuejs/vitepress/blob/main/LICENSE">MIT License</a>.',
-      copyright: 'Copyright © 2019-present <a href="https://github.com/yyx990803">Evan You</a>'
-    }
+      { icon: 'github', link: 'https://github.com/Nancyingcode/mybook' }
+    ]
   }
 })

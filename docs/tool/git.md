@@ -48,7 +48,7 @@ sudo adduser git
 
 然后选择你要建立仓库的地区 示例为 /home/git/pro
 
-```javascirpt
+```sh
 sudo git init --bare /home/git/pro/pro.git
 ```
 
