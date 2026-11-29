@@ -4,12 +4,14 @@ NaILoN 的个人技术笔记，使用 VitePress 构建。
 
 ## 本地使用
 
+使用 pnpm 12.16.1 安装依赖并启动开发服务器。
+
 ```sh
-npm ci
-npm run docs:dev
+pnpm install --frozen-lockfile
+pnpm run docs:dev
 ```
 
-运行 `npm run docs:build` 生成静态站点，再用 `npm run docs:preview` 本地预览。构建产物位于 `.vitepress/dist/`。
+运行 `pnpm run docs:build` 生成静态站点，再用 `pnpm run docs:preview` 本地预览。构建产物位于 `.vitepress/dist/`。
 
 ## 目录与维护
 
