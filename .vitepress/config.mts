@@ -7,9 +7,13 @@ export default defineConfig({
     plugins: [{
       name: 'dev-home',
       apply: 'serve',
-      transformIndexHtml(html, { path, server }) {
-        if (server && (path === '/' || path === '/index.html')) {
-          return renderDevHome(html, server.config.base)
+      transformIndexHtml(html, { originalUrl, server }) {
+        if (!server) return
+        // Vite 会将笔记路由也改写为 /index.html，只有原始请求能区分首页。
+        const pathname = originalUrl?.split('?', 1)[0]
+        const base = server.config.base
+        if (pathname === base || pathname === base + 'index.html') {
+          return renderDevHome(html, base)
         }
       }
     }]
