@@ -1,7 +1,19 @@
 import { defineConfig } from 'vitepress'
+import { renderDevHome } from './dev-home.mts'
 
 export default defineConfig({
   srcDir: 'docs',
+  vite: {
+    plugins: [{
+      name: 'dev-home',
+      apply: 'serve',
+      transformIndexHtml(html, { path, server }) {
+        if (server && (path === '/' || path === '/index.html')) {
+          return renderDevHome(html, server.config.base)
+        }
+      }
+    }]
+  },
   lang: 'zh-CN',
   title: 'My Book',
   description: 'NaILoN 的个人技术笔记',
