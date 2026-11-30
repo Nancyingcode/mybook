@@ -1,4 +1,6 @@
-# git配置
+# Git
+
+## Git 配置 {#git配置}
 
 ```javascript
 $ git config --global user.name "username"
@@ -17,7 +19,7 @@ git remote add origin git@github.com:GithubName/project.git
 git push -u origin master
 ```
 
-# git取消最近一次commit`
+## 取消最近一次提交 {#git取消最近一次commit}
 
 ```javascript
 $ git commit -m "Something"
@@ -31,14 +33,14 @@ $ git add ...
 $ git commit -c ORIG_HEAD
 ```
 
-# git stash
+## git stash 与 <span id="git-pull">git pull</span> {#git-stash}
 
 >     `git`提交前如果要更新`pull`
 >     先`git stash`将改变暂存
 >     pull完成后再用`git stash pop`将内容合并
 >     然后就可以`git push`
 
-# git搭建个人服务器
+## 搭建 Git 服务器 {#git搭建个人服务器}
 
 在linux系统下 添加一个用户 git(可取其他名)
 
@@ -84,9 +86,7 @@ git clone git@server:/home/git/prop/pro.git
 
 `push`同理
 
-# git pull
-
-# vscode git permission denied (publickey)
+## VS Code 中的 Permission denied (publickey) {#vscode-git-permission-denied-publickey}
 
 ssh-agent 服务没启动的原因
 管理员运行powersell输入，启动

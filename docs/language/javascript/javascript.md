@@ -1,7 +1,15 @@
-# 参考规范
+---
+outline: [2, 3]
+---
+
+# JavaScript
+
+## 参考规范
+
   airbnb [https://github.com/airbnb/javascript](https://github.com/airbnb/javascript)
 
-# 闭包
+## 闭包
+
 ```javascript
 function buildList(list) {
     var result = [];
@@ -51,7 +59,7 @@ for (let i = 0; i < list.length; i++) {
 item同理
 
 
-# Generator
+## Generator
 
 generator函数的意义在于同步的写异步代码
 和yield搭配使用
@@ -119,7 +127,7 @@ a.next();// {value: undefined done: true}
 
 
 
-  # async
+### async
 
   async 函数是 generator函数的语法糖
 
@@ -167,7 +175,8 @@ a.next();// {value: undefined done: true}
   ```
 
 
-# function  
+## 函数声明与函数表达式 {#function}
+
 - 对比下列两个函数`functionOne`和`functionTwo`
 
 ```javascript
@@ -197,9 +206,9 @@ function functionTwo() {
 	```
 	`functionThree`的定义与test无关
 
-# 代码风格
+## 代码风格
 
-- 要获取返回数组的元素
+- <span id="数组操作">要获取返回数组的元素</span>
 
 ```javascript
 const arr = [1, 2, 3, 4];
@@ -252,7 +261,9 @@ const copy = { ...original, c: 3 }; // copy => { a: 1, b: 2, c: 3 }
 
 const { a, ...noA } = copy; // noA => { b: 2, c: 3 }
 ```
-# 注释风格
+
+### 注释风格
+
 - 注释和前一行要留空，如果是第一行可以不空行
 
 ```javascript
@@ -291,20 +302,18 @@ function getType() {
 }
 ```
 
-# Web Compoent
+## Web Components {#web-compoent}
 
 1. 对Web Compoent的介绍 [http://javascript.ruanyifeng.com/htmlapi/webcomponents.html#toc7](http://javascript.ruanyifeng.com/htmlapi/webcomponents.html#toc7)
 
-# 数组操作
-
-# 值类型和引用类型
+## 值类型和引用类型
 
 值类型 `string` `number`
 引用类型 `object` `array`
 
-# 原型链
+<p id="原型链">原型链（待补充）</p>
 
-# 事件捕获和冒泡(capturing and bubble)
+## 事件捕获和冒泡 {#事件捕获和冒泡-capturing-and-bubble}
 
 当IE < 9 时
 浏览器只支持事件冒泡

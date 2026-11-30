@@ -24,9 +24,9 @@ function renderAction(action: HeroAction, base: string) {
   return `<a href="${escapeHtml(href)}" target="${escapeHtml(target)}" rel="${escapeHtml(rel)}">${escapeHtml(action.text)}</a>`
 }
 
-// 开发模式会等整个主题加载完才挂载。目录链接需要在此之前就能作为普通链接使用。
+// 开发模式会等整个主题加载完才挂载。首页链接和正文锚点需要在此之前就能使用。
 export async function renderDevHome(html: string, base: string) {
-  const [page] = await createContentLoader('index.md').load()
+  const [page] = await createContentLoader('index.md', { render: true }).load()
   const hero = page?.frontmatter.hero
   if (page?.frontmatter.layout !== 'home' || !hero) return html
 
@@ -36,7 +36,8 @@ export async function renderDevHome(html: string, base: string) {
   const home = `<main id="dev-home">
     <h1><span>${escapeHtml(hero.name ?? '')}</span>${escapeHtml(hero.text ?? '')}</h1>
     <p>${escapeHtml(hero.tagline ?? '')}</p>
-    ${actions}
+    <div class="actions">${actions}</div>
+    ${page.html}
   </main>`
 
   // 将首屏和它的临时样式放在挂载点内，Vue 接管后会一起移除。
@@ -49,8 +50,13 @@ export async function renderDevHome(html: string, base: string) {
     #dev-home h1 span { display: block; color: light-dark(#3451b2, #a8b1ff); }
     #dev-home p { margin: 8px 0 24px; font-size: 18px; line-height: 28px; font-weight: 500;
       color: light-dark(#67676c, #98989f); }
-    #dev-home a { display: inline-block; padding: 0 21px; border-radius: 20px; background: #5672cd;
+    #dev-home a { color: light-dark(#3451b2, #a8b1ff); }
+    #dev-home .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    #dev-home .actions a { display: inline-block; padding: 0 21px; border-radius: 20px; background: #5672cd;
       color: white; text-decoration: none; font-size: 14px; line-height: 40px; font-weight: 600; }
+    #dev-home .actions a + a { background: light-dark(#ebebef, #32363f); color: inherit; }
+    #dev-home h2 { margin-top: 48px; }
+    #dev-home li { margin: 8px 0; line-height: 1.6; }
     @media (min-width: 640px) {
       #dev-home { padding: 144px 48px 64px; }
       #dev-home h1 { font-size: 48px; line-height: 56px; }
