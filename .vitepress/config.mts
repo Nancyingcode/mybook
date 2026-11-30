@@ -63,7 +63,8 @@ export default defineConfig({
       {
         text: '开发总结',
         items: [
-          { text: '表格驱动法与分支预测', link: '/summary/code' }
+          { text: '表格驱动法与分支预测', link: '/summary/code' },
+          { text: 'Jetpack Compose 缩略图列表的快滑优化', link: '/summary/compose-thumbnail-scrolling' }
         ]
       },
       {
