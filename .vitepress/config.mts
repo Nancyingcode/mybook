@@ -22,6 +22,47 @@ export default defineConfig({
   title: 'My Book',
   description: 'NaILoN 的个人技术笔记',
   themeConfig: {
+    search: {
+      provider: 'local',
+      options: {
+        miniSearch: {
+          options: {
+            tokenize(text) {
+              // 保留 MiniSearch 的整词匹配，同时让连续中文里的词能单独检索。
+              const terms = text.split(/[\n\r\p{Z}\p{P}]+/u)
+              if (!/\p{Script=Han}/u.test(text) || !Intl.Segmenter) return terms
+              const originalTerms = new Set(terms)
+              const segmenter = new Intl.Segmenter('zh-CN', { granularity: 'word' })
+              for (const { segment, isWordLike } of segmenter.segment(text)) {
+                if (isWordLike && !originalTerms.has(segment)) terms.push(segment)
+              }
+              return terms
+            }
+          }
+        },
+        translations: {
+          button: {
+            buttonText: '搜索笔记',
+            buttonAriaLabel: '搜索笔记'
+          },
+          modal: {
+            displayDetails: '切换详细列表',
+            resetButtonTitle: '清空搜索',
+            backButtonTitle: '关闭搜索',
+            noResultsText: '未找到相关结果',
+            footer: {
+              selectText: '打开结果',
+              selectKeyAriaLabel: '回车键',
+              navigateText: '切换结果',
+              navigateUpKeyAriaLabel: '上方向键',
+              navigateDownKeyAriaLabel: '下方向键',
+              closeText: '关闭搜索',
+              closeKeyAriaLabel: '退出键'
+            }
+          }
+        }
+      }
+    },
     nav: [
       { text: '首页', link: '/' },
       { text: '笔记目录', link: '/SUMMARY' }
