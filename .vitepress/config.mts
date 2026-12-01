@@ -1,8 +1,10 @@
 import { defineConfig } from 'vitepress'
+import { checkEntryLinks } from './check-entry-links.mts'
 import { renderDevHome } from './dev-home.mts'
 
 export default defineConfig({
   srcDir: 'docs',
+  buildEnd: checkEntryLinks,
   vite: {
     plugins: [{
       name: 'dev-home',
