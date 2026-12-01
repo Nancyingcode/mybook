@@ -1,19 +1,22 @@
 import { defineConfig } from 'vitepress'
+import { checkEntryLinks } from './check-entry-links.mts'
 import { renderDevHome } from './dev-home.mts'
 
 export default defineConfig({
   srcDir: 'docs',
+  buildEnd: checkEntryLinks,
   vite: {
     plugins: [{
       name: 'dev-home',
       apply: 'serve',
-      transformIndexHtml(html, { originalUrl, server }) {
+      async transformIndexHtml(html, { originalUrl, server }) {
         if (!server) return
         // Vite 会将笔记路由也改写为 /index.html，只有原始请求能区分首页。
         const pathname = originalUrl?.split('?', 1)[0]
         const base = server.config.base
         if (pathname === base || pathname === base + 'index.html') {
-          return renderDevHome(html, base)
+          const { data: recentNotesHtml } = await server.ssrLoadModule('/recent-notes.data.mts')
+          return renderDevHome(html, base, recentNotesHtml)
         }
       }
     }]
