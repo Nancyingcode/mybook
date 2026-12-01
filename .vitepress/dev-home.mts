@@ -25,7 +25,7 @@ function renderAction(action: HeroAction, base: string) {
 }
 
 // 开发模式会等整个主题加载完才挂载。首页链接和正文锚点需要在此之前就能使用。
-export async function renderDevHome(html: string, base: string) {
+export async function renderDevHome(html: string, base: string, recentNotesHtml: string) {
   const [page] = await createContentLoader('index.md', { render: true }).load()
   const hero = page?.frontmatter.hero
   if (page?.frontmatter.layout !== 'home' || !hero) return html
@@ -37,7 +37,7 @@ export async function renderDevHome(html: string, base: string) {
     <h1><span>${escapeHtml(hero.name ?? '')}</span>${escapeHtml(hero.text ?? '')}</h1>
     <p>${escapeHtml(hero.tagline ?? '')}</p>
     <div class="actions">${actions}</div>
-    ${page.html}
+    ${page.html?.replace('<div v-html="recentNotesHtml"></div>', () => `<div>${recentNotesHtml}</div>`)}
   </main>`
 
   // 将首屏和它的临时样式放在挂载点内，Vue 接管后会一起移除。
